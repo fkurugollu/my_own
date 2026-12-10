@@ -4,7 +4,7 @@ Uses the IP06 lecture recipe (Laplacian mask [[1,1,1],[1,-8,1],[1,1,1]],
 cv2.filter2D, cv2.subtract) on scikit-image's public-domain 'chelsea' image.
 
 Run:  python make_figures.py
-Writes fig_question.png (for the paper) and fig_answer.png (for staff),
+Writes fig_question.png (original, RGB-channel and V-channel sharpening),
 and prints the numbers quoted in the model answer.
 """
 import cv2
@@ -46,6 +46,10 @@ def hue_shift(im):
     d = np.abs(color.rgb2hsv(im)[..., 0] - hue0)
     return np.minimum(d, 1 - d).mean() * 360
 print(f"Mean hue shift (deg): float RGB {hue_shift(rgb_float):.1f}, V only {hue_shift(v_only):.1f}")
+sat0 = color.rgb2hsv(rgb_image)[..., 1]
+def sat_change(im):
+    return np.abs(color.rgb2hsv(im)[..., 1] - sat0).mean()
+print(f"Mean |saturation change|: float RGB {sat_change(rgb_float):.3f}, V only {sat_change(v_only):.3f}")
 
 # ---- figures: crop around the eye so the effect is visible in print
 ys, xs = slice(40, 240), slice(40, 240)
@@ -54,16 +58,10 @@ def panel(ax, im, title):
     ax.set_title(title, fontsize=10)
     ax.axis("off")
 
-fig, axes = plt.subplots(1, 2, figsize=(7, 3.6))
+fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
 panel(axes[0], rgb_image, "a) Original image")
-panel(axes[1], direct, "b) Laplacian sharpening on RGB")
+panel(axes[1], rgb_float, "b) Sharpened on R, G, B channels")
+panel(axes[2], v_only, "c) Sharpened on V channel (HSV)")
 fig.tight_layout()
 fig.savefig("fig_question.png", dpi=200, bbox_inches="tight")
-
-fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
-panel(axes[0], direct, "b) uint8, per RGB channel")
-panel(axes[1], rgb_float, "c) float, per RGB channel")
-panel(axes[2], v_only, "d) float, V channel of HSV only")
-fig.tight_layout()
-fig.savefig("fig_answer.png", dpi=200, bbox_inches="tight")
-print("wrote fig_question.png, fig_answer.png")
+print("wrote fig_question.png")
