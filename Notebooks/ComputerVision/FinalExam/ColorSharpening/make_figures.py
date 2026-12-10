@@ -65,3 +65,12 @@ panel(axes[2], v_only, "c) Sharpened on V channel (HSV)")
 fig.tight_layout()
 fig.savefig("fig_question.png", dpi=200, bbox_inches="tight")
 print("wrote fig_question.png")
+
+# ---- separate panels (no titles), cropped and enlarged 3x for print
+for name, im in (("fig_a_original.png", rgb_image),
+                 ("fig_b_rgb_sharpened.png", rgb_float),
+                 ("fig_c_v_sharpened.png", v_only)):
+    crop = np.ascontiguousarray(im[ys, xs])
+    big = cv2.resize(crop, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
+    cv2.imwrite(name, cv2.cvtColor(big, cv2.COLOR_RGB2BGR))
+    print("wrote", name)

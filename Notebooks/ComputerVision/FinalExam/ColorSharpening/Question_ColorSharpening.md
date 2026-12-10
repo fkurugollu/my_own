@@ -64,4 +64,5 @@ enhanced_image = img_as_ubyte(np.clip(color.hsv2rgb(hsv), 0, 1))
 ## Files
 
 - `fig_question.png`: the figure for the paper (a, b, c).
+- `fig_a_original.png`, `fig_b_rgb_sharpened.png`, `fig_c_v_sharpened.png`: the same three panels as separate images (600 × 600 px, no titles).
 - `make_figures.py`: regenerates the figure and prints every number quoted above. It needs `numpy`, `opencv-python`, `scikit-image` and `matplotlib`. The image is scikit-image's public-domain `chelsea` sample. Swap in `flower.tif` from the lecture if you prefer that image.
