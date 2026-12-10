@@ -23,7 +23,7 @@ w   =   | 1  -8   1 |
 
 a) Compare the results in Fig. 2.x(b) and Fig. 2.x(c). Which one is better, and what problem do you observe in the other one? *(1 point)*
 
-b) Explain why sharpening only the V component gives the better result. *(1 point)*
+b) Explain the underlying reason for the difference between the two results, considering how the RGB and HSV colour spaces represent intensity and colour information. *(1 point)*
 
 ---
 
@@ -37,7 +37,7 @@ b) Explain why sharpening only the V component gives the better result. *(1 poin
 
 Measured on this image, the mean hue shift is **11.5°** for RGB sharpening (b) against **1.2°** for V-only sharpening (c). The mean saturation change is **0.12** against **0.02**.
 
-### b) Why V is better *(1 point)*
+### b) Reason for the difference *(1 point)*
 
 - **RGB components are correlated and each carries both brightness and colour** (½ point). The R, G and B images have different edge strengths at the same location, so the Laplacian adds a *different* correction to each channel. That changes the R : G : B ratios, and therefore the hue and saturation, which produces the colour fringes.
 - **HSV separates intensity from colour** (½ point). Edges and fine detail live mainly in the brightness. Sharpening only V enhances that detail and leaves H and S untouched, so no false colours are introduced. This is the same idea as the IP06 smoothing exercise, where filtering only V left hue and saturation unchanged.
